@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#16181d">
-<title>从零开始的力量训练 · 健身新手入门指南</title>
-<meta name="description" content="健身新手力量训练入门：每周 2–3 次的全身模板、重量怎么选、渐进超负荷、受伤边界、恢复饮食和三个月路线图，附带一个本地保存的训练记录小工具。">
+<title>从零开始的力量训练 · 三个月一轮的新手入门指南</title>
+<meta name="description" content="健身新手力量训练入门（三个月一轮版）：先定止损线和验收标准，每周 2–3 次的全身模板、重量怎么选、渐进超负荷、受伤边界、恢复饮食，附一个可导出备份的本地训练记录小工具。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="从零开始的力量训练 · 健身新手入门指南">
-<meta property="og:description" content="每周 2–3 次的全身模板、重量怎么选、受伤边界和三个月路线图，附训练记录小工具。">
+<meta property="og:title" content="从零开始的力量训练 · 三个月一轮的新手入门指南">
+<meta property="og:description" content="先定止损线，再定目标：三个月一轮的全身模板、渐进超负荷、验收标准和训练记录小工具。">
 <meta name="twitter:card" content="summary">
 <style>
   :root{
@@ -207,6 +207,33 @@
   }
   .quote cite a{text-decoration:none;border-bottom:1px solid rgba(168,56,11,.35)}
 
+  /* ---------- 三个月一轮：三问 / 验收 ---------- */
+  .ask{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+  .ask .item{
+    position:relative;border-radius:12px;padding:18px 18px 16px;
+    background:linear-gradient(160deg,#1b1d21 0%,#262a32 100%);color:#e9ecf1;
+  }
+  .ask .item .qn{
+    display:inline-block;font-family:var(--mono);font-size:12px;font-weight:700;
+    letter-spacing:.08em;color:#ffb38a;margin-bottom:7px;
+  }
+  .ask .item h3{margin:0 0 6px;color:#fff;font-size:16px;font-weight:700;line-height:1.5}
+  .ask .item p{margin:0;color:#c8ccd4;font-size:14.5px;line-height:1.75}
+  .ask .item p strong{color:#fff;font-weight:600}
+  .lead-p{margin:0 0 18px;color:var(--ink-2);font-size:15.5px}
+  .lead-p strong{color:var(--ink)}
+  .verify{
+    margin:18px 0 0;padding:18px 20px 18px;border-radius:12px;
+    background:var(--soft);border:1px solid var(--line);
+  }
+  .verify h3{margin:0 0 10px;font-size:15.5px;font-weight:700}
+  .verify ol{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .verify li{display:grid;grid-template-columns:22px 1fr;gap:8px;color:var(--ink-2);font-size:15px;line-height:1.7}
+  .verify li .k{color:var(--good);font-weight:800;line-height:1.7}
+  .verify li strong{color:var(--ink);font-weight:600}
+  .inline-src{font-size:13px;color:var(--muted);white-space:nowrap}
+  .inline-src a{color:var(--muted);text-decoration:none;border-bottom:1px dashed var(--muted)}
+
   /* ---------- Timeline ---------- */
   .timeline{list-style:none;margin:0;padding:0}
   .timeline li{position:relative;padding:0 0 24px 34px}
@@ -293,7 +320,7 @@
     .wrap{padding:0 16px}
     .hero{padding:48px 0 40px}
     .card{padding:20px 18px}
-    .grid-2,.grid-3,.compare{grid-template-columns:1fr}
+    .grid-2,.grid-3,.compare,.ask{grid-template-columns:1fr}
     .sec{margin:36px 0}
     table.plan thead{display:none}
     table.plan,table.plan tbody,table.plan tr,table.plan td{display:block;width:100%}
@@ -344,8 +371,13 @@
     .sec h2{font-size:17px;margin-bottom:8px}
     .card{box-shadow:none;padding:14px 16px;break-inside:avoid}
     .tile,.box,.quote,.rec{break-inside:avoid}
-    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-3,.ask{grid-template-columns:repeat(3,1fr)}
     .grid-2,.compare{grid-template-columns:repeat(2,1fr)}
+    .ask .item{background:var(--soft)!important;color:var(--ink-2)!important}
+    .ask .item h3,.ask .item p strong{color:var(--ink)!important}
+    .ask .item p{color:var(--ink-2)!important}
+    .ask .item .qn{color:var(--accent-ink)!important}
+    .verify,.ask .item,.lead-p{break-inside:avoid}
     .log-table input{border:1px solid #bbb;width:58px;padding:2px 4px;font-size:11px}
     .history{display:none}
     footer.site{margin-top:20px;padding:12px 0 0}
@@ -359,12 +391,13 @@
   <div class="wrap">
     <div class="eyebrow">健身新手 · 力量训练入门</div>
     <h1>从零开始的力量训练</h1>
-    <p class="lede">前 8–12 周的目标，不是“练出形状”，而是四件事：<strong>把去健身房变成固定日程</strong>、<strong>把 6–8 个基本动作做规范</strong>、<strong>建立“记录 → 加一点 → 再看记录”的回路</strong>、<strong>不受伤</strong>。</p>
+    <p class="lede">这份指南按<strong>三个月一轮</strong>来排。一轮里不追求“练成什么样”，只追求四件事：<strong>把去健身房变成固定日程</strong>、<strong>把 5 个基本动作做规范</strong>、<strong>建立“记录 → 加一点 → 再看记录”的回路</strong>、<strong>不受伤</strong>。三个月后回头看：你手上多出了哪些下一步——精力、睡眠、力量数据、对身体的掌控感，都算。</p>
     <div class="chips">
       <span class="chip">每周 <b>2–3</b> 次</span>
       <span class="chip">每次 <b>45–60</b> 分钟</span>
-      <span class="chip">周期 <b>8–12</b> 周</span>
+      <span class="chip">一轮 <b>12</b> 周</span>
       <span class="chip"><b>全身</b>训练</span>
+      <span class="chip">先定<b>止损线</b></span>
       <button class="chip chip-btn" type="button" id="printBtn">打印 / 存为 PDF</button>
     </div>
   </div>
@@ -388,12 +421,29 @@
 
   <!-- 01 -->
   <section class="sec" id="goal">
-    <h2><span class="sec-num">01</span>先把目标定小</h2>
+    <h2><span class="sec-num">01</span>先把目标定小：三问，加三个月一轮</h2>
     <div class="card">
+      <div class="ask">
+        <div class="item">
+          <span class="qn">Q1</span>
+          <h3>为什么是现在？</h3>
+          <p>体检指标、睡不好、外形焦虑、想变强，还是想开始一件自己能做主的事？原因不同，三个月里该拿的正反馈也不同。先选 <strong>1–2 个</strong>，别全都要。</p>
+        </div>
+        <div class="item">
+          <span class="qn">Q2</span>
+          <h3>三个月后想多出什么？</h3>
+          <p><strong>临近可能</strong>：三个月后你手上多出的下一步。精力更稳、能独立练 5 个动作、有一串力量记录、多一个可持续的出口。结果看运气，这些看行动。</p>
+        </div>
+        <div class="item">
+          <span class="qn">Q3</span>
+          <h3>你的止损线在哪？</h3>
+          <p>事先写死：这轮最多花多少钱、最多占多少时间、出现什么情况就停（关节痛、持续失眠、影响工作）。<strong>先想好怎么退出，再进去练。</strong></p>
+        </div>
+      </div>
       <div class="grid-3">
         <div class="tile">
           <h3>频率</h3>
-          <p><strong>每周 2–3 次</strong>，每次 45–60 分钟。练一休一，或者隔两天。一周三练坚持 12 周，比一周五练撑不过三周强得多。</p>
+          <p><strong>每周 2–3 次</strong>，每次 45–60 分钟。练一休一，或者隔两天。把训练时间锚成固定的点写进日历——靠固定时段，不靠当天的心情。一周三练走满 12 周，比一周五练撑不过三周强得多。</p>
         </div>
         <div class="tile">
           <h3>形式</h3>
@@ -401,12 +451,17 @@
         </div>
         <div class="tile">
           <h3>预期</h3>
-          <p>增肌、减脂、变强是三个目标，但新手前半年有个“新手期红利”，同一套规律训练对三者都有效。想减脂，<strong>主要变量在饮食</strong>，训练负责保住肌肉。</p>
+          <p>增肌、减脂、变强是三个目标，但新手前半年有个“新手期红利”，同一套规律训练对三者都有效。想减脂，<strong>主要变量在饮食</strong>，训练负责保住肌肉。前三个月收益难看是正常的：力量在涨，镜子不一定马上给反馈。</p>
         </div>
       </div>
       <div class="callout">
         <strong>为什么不建议一上来就分肌群？</strong> 新手每周让每个部位练到 2 次、全身一起动，效率最高、恢复压力最小。分肌群的前提是你一次能给出足够大的训练量——那是另一个阶段的事。
       </div>
+      <blockquote class="quote">
+        <p><strong>为什么一轮是三个月？</strong>语料谈长期主义时给了一个替代方案：把“五年十年的固定目标”换成<span class="em">“每三个月周期都有临近可能的扩张”</span>，因为“以3个月为周期 必须拿到正反馈就能坚持下来”。</p>
+        <p class="after">放进训练里：一轮 12 周，结束就复盘——有正反馈就加码，没有就改流程，不必用“长期主义”逼自己硬撑一个看不清楚的未来。</p>
+        <cite>——墨苍离，知乎回答《网上总劝年轻人要沉下心做长期的事，但现实里短期看不到回报，生存都困难，坚持长期主义真的现实吗？》，2026-11-10 · <a href="https://www.zhihu.com/question/2086076032361280824/answer/2103621408974713955" target="_blank" rel="noopener">原文链接</a></cite>
+      </blockquote>
     </div>
   </section>
 
@@ -416,9 +471,14 @@
     <div class="card">
       <ul class="plain">
         <li><strong>健康排查。</strong>有心血管问题、高血压、腰椎或关节旧伤，先问医生或康复师，再决定哪些动作避开。这一条不能省。</li>
+        <li><strong>花钱的防线。</strong>第一笔钱只花在单次票、体验课或月卡上，外加一双平底鞋。年卡、几十节私教包，等这一轮结束、你确认还愿意继续再说——语料里说得很直白：“办了从不去的健身卡——这些不是选择权”，是用消费缓解焦虑 <span class="inline-src">（墨苍离，<a href="https://www.zhihu.com/question/1977845362367669900/answer/2046922744160374983" target="_blank" rel="noopener">2026-06-07</a>）</span>。花钱上限写在手机备忘录里。</li>
+        <li><strong>把时间锚成固定的点。</strong>选两个你几乎不会失去的时段（比如周二、周六 19:00），像开会一样写进日历。语料谈三个月周期时建议“把锻炼时间锚定为习惯” <span class="inline-src">（墨苍离，<a href="https://www.zhihu.com/question/2107045501044639703/answer/2107108028512326265" target="_blank" rel="noopener">2026-11-20</a>）</span>。到点就去，别每天重新决定一次。</li>
         <li><strong>装备。</strong>平底、鞋底不厚的训练鞋（厚底跑鞋做深蹲硬拉不稳），透气衣物，带水和毛巾。</li>
         <li><strong>心理预期。</strong>第一次不会用器械很正常，器械上有图示，先看图示。有条件可以请教练上 1–2 节体验课学动作，但对“先买 30 节课”的话术保持警惕——你需要的是纠正动作，不是长期被陪着。</li>
       </ul>
+      <div class="callout">
+        <strong>允许前三个月看起来很笨拙。</strong>长期的事早期收益都难看，语料的原话是“健身没有立刻改命” <span class="inline-src">（墨苍离，<a href="https://www.zhihu.com/question/2023732891524310793/answer/2050871986377826793" target="_blank" rel="noopener">2026-06-18</a>）</span>。动作不标准、照镜子没变化、不知道器械怎么调，都是这一轮的默认设置，不是你不行。
+      </div>
     </div>
   </section>
 
@@ -466,7 +526,7 @@
         </table>
       </div>
       <div class="callout">
-        <strong>怎么执行：</strong>前 2–4 周先用固定器械找发力感觉，之后再换自由重量。第一周每个动作只做 2 组、总共 10 组左右，让关节和神经先适应；第二周起加到 3 组。组间休息 90–180 秒（核心 60 秒），整次训练控制在 60 分钟内，别在健身房待太久——新手的恢复能力比你想象得弱。
+        <strong>怎么执行：</strong>前 2–4 周先用固定器械找发力感觉，之后再换自由重量。第一周每个动作只做 2 组、总共 10 组左右，让关节和神经先适应；第二周起加到 3 组。组间休息 90–180 秒（核心 60 秒），整次训练控制在 60 分钟内，别在健身房待太久——新手的恢复能力比你想象得弱。启动单位还可以更小：进门、换鞋、5 个动作各 1 组、20 分钟就回家，也算一次。
       </div>
     </div>
   </section>
@@ -487,7 +547,7 @@
           <span class="n">2</span>
           <div>
             <h3>记录</h3>
-            <p>手机备忘录就够：日期、动作、重量、每组次数。</p>
+            <p>手机备忘录就够：日期、动作、重量、每组次数——或者用页面最下面的记录工具。语料谈行动落地时，举的例子就是“训练需要记录重量、次数和动作质量” <span class="inline-src">（<a href="https://www.zhihu.com/question/11598013043/answer/2101256893234672404" target="_blank" rel="noopener">2026-11-04</a>）</span>。记录是给下一轮复盘用的，不是打卡表演。</p>
             <div class="example" aria-label="记录示例"><span class="dim">12-21</span>  腿举   <span class="hl">40kg</span>   12 / 12 / 12
 <span class="dim">12-21</span>  推胸   <span class="hl">25kg</span>   12 / 11 / 10</div>
           </div>
@@ -539,7 +599,15 @@
         </div>
         <div class="tile">
           <h3>别等“完美”再开始</h3>
-          <p>先用轻重量在你能控制的幅度内做。动作是在重量里磨出来的，不是在脑子里想出来的。</p>
+          <p>先用轻重量在你能控制的幅度内做。动作是在重量里磨出来的，不是在脑子里想出来的。前三个月看起来很笨拙，是正常的。</p>
+        </div>
+        <div class="tile">
+          <h3>状态差的最低版本</h3>
+          <p>加班、没睡好、心情差的日子，只做最低版本：每个动作 1 组，或者只去 10 分钟。语料谈行动时给的办法是提前规定“状态差时只完成最低版本” <span class="inline-src">（<a href="https://www.zhihu.com/question/11598013043/answer/2101256893234672404" target="_blank" rel="noopener">2026-11-04</a>）</span>——预先写好，比临场靠意志可靠。</p>
+        </div>
+        <div class="tile">
+          <h3>中断了怎么办</h3>
+          <p>连续中断两次，不补课、不报复性加练。回到日历上的下一个固定时段，从上次重量的 80% 做起，一两次就追回来。中断是计划的一部分，不是计划失败。</p>
         </div>
       </div>
       <div class="compare">
@@ -570,7 +638,7 @@
         </div>
       </div>
       <div class="callout plain-note">
-        <strong>补剂先不急。</strong>蛋白粉是方便，不是必需；肌酸有用，也不是必需。先把训练频率和睡眠稳住，再考虑这些。饮食也别一口气全改——先稳住训练。
+        <strong>别只把睡眠当恢复。</strong>睡眠、精力、情绪稳定是三个月里最先能拿到的正反馈——它们比镜子更早告诉你这件事值不值得继续。训练只是发出信号，恢复才决定你拿到什么。<br><strong>补剂先不急。</strong>蛋白粉是方便，不是必需；肌酸有用，也不是必需。先把训练频率和睡眠稳住，再考虑这些。饮食也别一口气全改——先稳住训练。
       </div>
     </div>
   </section>
@@ -586,6 +654,10 @@
         <li><strong>相信“局部减脂”“某个动作绝对伤身 / 绝对万能”。</strong>它们把复杂问题压成了口号。</li>
         <li><strong>把动作学会当终点。</strong>动作规范只是让你有余力加重量、看反馈。别变成一个“动作很标准的新手”，练了两年还是同样的重量。</li>
         <li><strong>只盯体重秤。</strong>力量记录、围度、精力、睡眠，都是更早、更可靠的反馈。</li>
+        <li><strong>先办年卡、先买几十节课。</strong>在你还不确定自己会不会去之前，这不叫投资，是消费——办了从不去的卡不是选择权，只是用消费缓解焦虑。</li>
+        <li><strong>把“健身自律”演成“狠人”人设。</strong>语料里提到，一些人的“健身自律”是在扮演「狠人」「意志力强者」，器械、饮食和打卡变成了布景 <span class="inline-src">（墨苍离，<a href="https://www.zhihu.com/question/1893661005353022004/answer/2106163727414449545" target="_blank" rel="noopener">2026-11-17</a>）</span>。记录是给自己复盘用的，不是发给人看的。</li>
+        <li><strong>把这一轮当成“长期主义”的道德考试。</strong>12 周拿不到正反馈，先改流程和条件，别骂自己没毅力。语料谈长期主义时说，这个词被道德化以后，只会让人硬撑一个看不清楚、甚至错误的方案 <span class="inline-src">（<a href="https://www.zhihu.com/question/2086076032361280824/answer/2103621408974713955" target="_blank" rel="noopener">2026-11-10</a>）</span>。</li>
+        <li><strong>把看完这个页面当成练过。</strong>流畅阅读会被大脑误以为已经掌握 <span class="inline-src">（<a href="https://www.zhihu.com/question/11598013043/answer/2101256893234672404" target="_blank" rel="noopener">2026-11-04</a>）</span>。页面是记录和复盘的容器，不是任务本身。</li>
       </ul>
       <blockquote class="quote">
         <p>墨苍离在另一篇谈“基本功”的回答里说，练熟基本功只是把低层操作自动化，为更高层的东西腾出算力：<span class="em">“它是前置条件，也仅仅是前置条件。”</span></p>
@@ -597,28 +669,39 @@
 
   <!-- 08 -->
   <section class="sec" id="roadmap">
-    <h2><span class="sec-num">08</span>接下来三个月怎么走</h2>
+    <h2><span class="sec-num">08</span>三个月一轮：怎么走、怎么验收</h2>
     <div class="card">
+      <p class="lead-p">看不清三年五年没关系。把长期目标换成<strong>三个月一轮的“临近可能”扩张</strong>——一轮只认真做三件事，结束时只问三句话：<strong>拿到正反馈没有？手上多出了哪些下一步？有没有碰到止损线？</strong></p>
       <ol class="timeline">
         <li>
           <div class="tl-when">这周</div>
-          <div class="tl-what">定下每周哪三天去，<strong>写进日历</strong>。去一次，熟悉场地和器械，只做上面 5 个动作、每个 1 组就回来。</div>
+          <div class="tl-what">定下每周哪三天去（比如周二、周四、周六 19:00），<strong>写进日历</strong>。第一笔钱只花单次票或体验课。去一次，熟悉场地和器械，只做上面 5 个动作、每个 1 组就回来。</div>
         </li>
         <li>
           <div class="tl-when">第 1–2 周</div>
-          <div class="tl-what">固定模板，轻重量学动作，<strong>开始记录</strong>。</div>
+          <div class="tl-what">固定模板，轻重量学动作，<strong>开始记录</strong>。允许笨拙，允许收益难看。</div>
         </li>
         <li>
           <div class="tl-when">第 3–8 周</div>
-          <div class="tl-what">同一套模板，每周尝试<strong>小幅加重或加次数</strong>。</div>
+          <div class="tl-what">同一套模板，每周尝试<strong>小幅加重或加次数</strong>。状态差就做最低版本；中断了不补课，从下一个固定时段接上。</div>
         </li>
         <li>
           <div class="tl-when">第 8–12 周</div>
-          <div class="tl-what">翻记录复盘：哪些动作涨得快、哪里卡住、身体反馈如何，再决定要不要分化训练、请教练或调整饮食。</div>
+          <div class="tl-what">翻记录，按下面的验收标准复盘；再决定要不要分化训练、请教练或调整饮食，或者开始下一轮。</div>
         </li>
       </ol>
+      <div class="verify">
+        <h3>三个月后的验收标准（不是“练成什么样”）</h3>
+        <ol>
+          <li><span class="k">✓</span><span><strong>完成率：</strong>去了多少次。对照你定的每周次数，不对照别人的打卡。</span></li>
+          <li><span class="k">✓</span><span><strong>过程数据：</strong>5 个动作的重量或次数有没有涨；记录里能不能看到“每周多一点点”。</span></li>
+          <li><span class="k">✓</span><span><strong>生活反馈：</strong>睡眠、精力、情绪有没有可感知的变化——这是“身体基线”的分数。</span></li>
+          <li><span class="k">✓</span><span><strong>选择权：</strong>三个月后是否更愿意继续；是否多了一项能带走的东西：动作技能、一串记录、对身体的掌控感。</span></li>
+          <li><span class="k">✓</span><span><strong>吸收壁：</strong>有没有出现关节伤、花费超预算、长期睡不好、影响工作。有，就停下来先处理。</span></li>
+        </ol>
+      </div>
       <div class="callout">
-        <strong>调整条件：</strong>某个关节疼超过一周、持续睡不好，或者连续两周没去——先处理原因；如果只是不想去，就把门槛降到“去 20 分钟也行”。
+        <strong>调整与停止条件：</strong>某个关节疼超过一周、持续睡不好、花费超上限，或者连续两周没去——先处理原因。如果只是不想去，把门槛降到“去 20 分钟也行”，或者只做最低版本。连续中断两次不补课、不加练，接上下一个固定时段就行。停下不丢人，止损也是这一轮的成绩。
       </div>
     </div>
   </section>
@@ -627,7 +710,7 @@
   <section class="sec" id="log">
     <h2><span class="sec-num">09</span>训练记录小工具</h2>
     <div class="card">
-      <p class="muted small" style="margin:0 0 14px">填重量和次数，点保存。数据只存在这台设备的浏览器里，不会上传。下次打开会自动提示上次的成绩。</p>
+      <p class="muted small" style="margin:0 0 14px">填重量和次数，点保存。数据只存在这台设备的浏览器里，不会上传；换设备、清缓存或换浏览器会丢，<strong>建议每两周导出一次备份</strong>。下次打开会自动提示上次的成绩。</p>
       <noscript>
         <p class="callout plain-note" style="margin:0 0 14px">需要启用 JavaScript 才能使用记录工具；上面的训练模板和路线图可以直接打印使用。</p>
       </noscript>
@@ -648,6 +731,9 @@
         <button class="btn" type="button" id="bringBtn">带入上次数据</button>
         <button class="btn" type="button" id="clearBtn">清空表单</button>
         <button class="btn" type="button" id="copyBtn">复制本次文本</button>
+        <button class="btn" type="button" id="exportBtn">导出备份</button>
+        <button class="btn" type="button" id="importBtn">导入备份</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
       </div>
       <p class="status" id="status" role="status" aria-live="polite" style="margin:10px 0 0"></p>
 
@@ -655,6 +741,9 @@
         <h3>历史记录</h3>
         <p class="empty" id="histEmpty">还没有保存的记录。练完一次，填进去，点“保存本次记录”。</p>
         <div id="histList"></div>
+      </div>
+      <div class="callout plain-note" style="margin-top:22px">
+        <strong>工具的位置：</strong>这个页面是记录和复盘的容器，不是任务本身。它有没有用，只看一个指标——有没有让你多去一次、多记一次。没有的话，再好看也可以先放下。
       </div>
     </div>
   </section>
@@ -664,7 +753,8 @@
 <footer class="site">
   <div class="wrap">
     <p>通用新手入门信息，不构成医疗建议或个体化训练处方。有心血管疾病、高血压、腰椎或关节旧伤，请先咨询医生或康复师，再开始训练。</p>
-    <p class="sig">墨苍离 · 认知模型</p>
+    <p>本页不是墨苍离本人撰写，也不代表其认可；它是依据其 2016–2026 年公开回答（语料截至 2026-12-21，共 1,115 篇）提炼的认知模型所做的整理与推演。</p>
+    <p class="sig">墨苍离 · 认知模型 · 三个月一轮版 · 更新于 2026-12-21</p>
   </div>
 </footer>
 
@@ -713,6 +803,9 @@
   var bringBtn = document.getElementById('bringBtn');
   var clearBtn = document.getElementById('clearBtn');
   var copyBtn = document.getElementById('copyBtn');
+  var exportBtn = document.getElementById('exportBtn');
+  var importBtn = document.getElementById('importBtn');
+  var importFile = document.getElementById('importFile');
 
   function isoToday() {
     var d = new Date();
@@ -835,6 +928,13 @@
     try { localStorage.setItem(KEY, JSON.stringify(arr)); return true; }
     catch (e) { return false; }
   }
+  function lastByDate(arr) {
+    var best = null;
+    arr.forEach(function (s) {
+      if (!best || String(s.date || '') >= String(best.date || '')) best = s;
+    });
+    return best;
+  }
 
   /* 状态提示 */
   var statusTimer = null;
@@ -944,7 +1044,8 @@
   function updateLastHint() {
     var arr = load();
     if (!arr.length) { lastHintEl.textContent = '还没有记录'; return; }
-    lastHintEl.textContent = '上次记录：' + arr[arr.length - 1].date;
+    var last = lastByDate(arr);
+    lastHintEl.textContent = '上次记录：' + last.date + '（共 ' + arr.length + ' 次）';
   }
 
   /* 按钮 */
@@ -965,7 +1066,7 @@
   bringBtn.addEventListener('click', function () {
     var arr = load();
     if (!arr.length) { status('还没有上次记录可以带入', 'warn'); return; }
-    var last = arr[arr.length - 1];
+    var last = lastByDate(arr);
     EX.forEach(function (ex) {
       var sets = (last.entries && last.entries[ex.id]) || [];
       for (var i = 0; i < 3; i++) {
@@ -995,6 +1096,99 @@
     copyText(text).then(function (ok) {
       status(ok ? '已复制本次记录文本' : '复制失败，请手动选择文本', ok ? '' : 'warn');
     });
+  });
+
+  /* 导出 / 导入备份（本地存储换设备、清缓存会丢） */
+  exportBtn.addEventListener('click', function () {
+    var arr = load();
+    if (!arr.length) { status('还没有记录可以导出', 'warn'); return; }
+    var payload = {
+      app: 'strength-training-guide',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      sessions: arr
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '力量训练记录-' + isoToday() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    status('已导出 ' + arr.length + ' 条记录，请把 JSON 文件保存好');
+  });
+
+  function sanitizeSessions(data) {
+    var raw = Array.isArray(data) ? data : (data && Array.isArray(data.sessions) ? data.sessions : null);
+    if (!raw) return null;
+    var out = [];
+    raw.forEach(function (s) {
+      if (!s || typeof s !== 'object' || !s.entries || typeof s.entries !== 'object') return;
+      var date = (typeof s.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.date)) ? s.date : '';
+      if (!date) return;
+      var entries = {};
+      EX.forEach(function (ex) {
+        var src = Array.isArray(s.entries[ex.id]) ? s.entries[ex.id] : [];
+        entries[ex.id] = [0, 1, 2].map(function (i) {
+          var set = src[i] || {};
+          var w = (set.w === undefined || set.w === null) ? '' : String(set.w).trim().slice(0, 10);
+          var r = (set.r === undefined || set.r === null) ? '' : String(set.r).trim().slice(0, 10);
+          return {
+            w: /^[0-9.]*$/.test(w) ? w : '',
+            r: /^[0-9.]*$/.test(r) ? r : ''
+          };
+        });
+      });
+      if (!countSets(entries)) return;
+      var id = (typeof s.id === 'string' && s.id) ? s.id : ('s' + Date.now() + Math.floor(Math.random() * 1e6));
+      out.push({ id: id, date: date, entries: entries });
+    });
+    return out;
+  }
+
+  importBtn.addEventListener('click', function () {
+    importFile.value = '';
+    importFile.click();
+  });
+
+  importFile.addEventListener('change', function () {
+    var file = importFile.files && importFile.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var parsed;
+      try { parsed = JSON.parse(String(reader.result)); }
+      catch (e) { status('导入失败：文件不是有效的 JSON 备份', 'warn'); return; }
+      var incoming = sanitizeSessions(parsed);
+      if (!incoming || !incoming.length) { status('导入失败：备份里没有可用的记录', 'warn'); return; }
+      var arr = load();
+      var existingIds = {};
+      arr.forEach(function (x) { existingIds[x.id] = true; });
+      var added = 0;
+      incoming.forEach(function (s) {
+        if (existingIds[s.id]) return;
+        var dup = arr.some(function (x) {
+          return x.date === s.date && JSON.stringify(x.entries) === JSON.stringify(s.entries);
+        });
+        if (dup) return;
+        arr.push(s);
+        existingIds[s.id] = true;
+        added++;
+      });
+      if (!added) { status('这些记录已经在本地了，没有新增', 'warn'); return; }
+      arr.sort(function (a, b) {
+        var da = String(a.date || ''), db = String(b.date || '');
+        return da < db ? -1 : (da > db ? 1 : 0);
+      });
+      if (!saveAll(arr)) { status('当前浏览器无法写入本地存储，导入没有保存', 'warn'); return; }
+      renderHistory();
+      updateLastHint();
+      status('已导入 ' + added + ' 条记录，本地共 ' + arr.length + ' 次训练');
+    };
+    reader.onerror = function () { status('读取文件失败，请重试', 'warn'); };
+    reader.readAsText(file);
   });
 
   /* 初始化 */
