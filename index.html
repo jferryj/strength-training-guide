@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16181d">
+<title>从零开始的力量训练 · 健身新手入门指南</title>
+<meta name="description" content="健身新手力量训练入门：每周 2–3 次的全身模板、重量怎么选、渐进超负荷、受伤边界、恢复饮食和三个月路线图，附带一个本地保存的训练记录小工具。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="从零开始的力量训练 · 健身新手入门指南">
+<meta property="og:description" content="每周 2–3 次的全身模板、重量怎么选、受伤边界和三个月路线图，附训练记录小工具。">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --bg:#f5f2ec;
+    --surface:#ffffff;
+    --ink:#1b1d21;
+    --ink-2:#4a4f57;
+    --muted:#7a808a;
+    --line:#e6e1d8;
+    --soft:#faf8f4;
+    --accent:#d9480f;
+    --accent-ink:#a8380b;
+    --accent-soft:#fff1e8;
+    --good:#2b8a3e;
+    --good-soft:#ebfbee;
+    --good-line:#b2f2bb;
+    --danger:#c92a2a;
+    --danger-soft:#fff5f5;
+    --danger-line:#ffc9c9;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(20,20,20,.04), 0 8px 24px rgba(20,20,20,.05);
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+  a{color:var(--accent-ink)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:radial-gradient(1100px 420px at 88% -10%, rgba(217,72,15,.38), transparent 62%),
+               linear-gradient(160deg,#16181d 0%,#23262d 100%);
+    color:#fff;padding:64px 0 52px;overflow:hidden;
+  }
+  .hero .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:13px;letter-spacing:.16em;color:#ffb38a;font-weight:700;margin-bottom:16px;
+  }
+  .hero .eyebrow::before{content:"";width:24px;height:2px;background:#ff8c42;border-radius:2px}
+  .hero h1{font-size:clamp(32px,6vw,54px);line-height:1.12;margin:0 0 18px;font-weight:800;letter-spacing:-.01em}
+  .hero .lede{font-size:clamp(16px,2vw,18.5px);line-height:1.8;color:#c8ccd4;max-width:700px;margin:0 0 28px}
+  .hero .lede strong{color:#fff;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .chip{
+    font-size:14px;padding:7px 14px;border-radius:999px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+    color:#e9ecf1;font-weight:500;line-height:1.5;
+  }
+  .chip b{color:#ffb38a;font-weight:700}
+  .chip-btn{font-family:inherit;cursor:pointer;transition:background .15s,border-color .15s}
+  .chip-btn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32)}
+
+  /* ---------- Nav ---------- */
+  .site-nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(245,242,236,.92);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-nav .wrap{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
+  .site-nav .wrap::-webkit-scrollbar{display:none}
+  .site-nav a{
+    position:relative;flex:0 0 auto;padding:14px 0 13px;
+    font-size:14.5px;font-weight:500;color:var(--ink-2);
+    text-decoration:none;white-space:nowrap;transition:color .15s;
+  }
+  .site-nav a:hover{color:var(--ink)}
+  .site-nav a::after{
+    content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;border-radius:2px;
+    background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .2s ease;
+  }
+  .site-nav a.active{color:var(--ink);font-weight:600}
+  .site-nav a.active::after{transform:scaleX(1)}
+
+  /* ---------- Sections ---------- */
+  main{padding-bottom:8px}
+  .sec{margin:44px 0;scroll-margin-top:62px}
+  .sec h2{
+    display:flex;align-items:baseline;gap:12px;
+    font-size:clamp(21px,3vw,26px);line-height:1.35;letter-spacing:-.01em;
+    margin:0 0 16px;font-weight:800;
+  }
+  .sec-num{
+    font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent-ink);
+    background:var(--accent-soft);padding:3px 8px;border-radius:6px;letter-spacing:.04em;
+    position:relative;top:-2px;flex:0 0 auto;
+  }
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 28px;box-shadow:var(--shadow);
+  }
+  .card > :first-child{margin-top:0}
+  .card > :last-child{margin-bottom:0}
+  .muted{color:var(--muted)}
+  .small{font-size:14px}
+
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .tile{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .tile h3{margin:0 0 6px;font-size:16px;font-weight:700;line-height:1.5}
+  .tile p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.75}
+  .tile p strong{color:var(--ink)}
+
+  .callout{
+    margin-top:16px;padding:14px 18px;border-radius:0 12px 12px 0;
+    background:var(--accent-soft);border-left:3px solid var(--accent);
+    color:var(--ink-2);font-size:15px;line-height:1.75;
+  }
+  .callout strong{color:var(--ink)}
+  .callout.plain-note{background:var(--soft);border-left-color:var(--ink);}
+
+  .plain{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .plain li{position:relative;padding-left:20px;color:var(--ink-2);font-size:15.5px}
+  .plain li::before{
+    content:"";position:absolute;left:2px;top:.74em;width:7px;height:7px;border-radius:2px;
+    background:var(--accent);transform:rotate(45deg);
+  }
+  .plain strong{color:var(--ink)}
+
+  /* ---------- Tables ---------- */
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.plan{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65}
+  table.plan th{
+    text-align:left;padding:0 12px 10px;font-size:13px;font-weight:600;color:var(--muted);
+    letter-spacing:.03em;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  table.plan td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+  table.plan tr:last-child td{border-bottom:none}
+  table.plan td:first-child,table.plan th:first-child{padding-left:2px}
+  table.plan td:last-child,table.plan th:last-child{padding-right:2px}
+  table.plan td.idx{font-family:var(--mono);font-weight:700;color:var(--accent-ink);white-space:nowrap}
+  table.plan td strong{color:var(--ink);font-weight:600}
+  table.plan td.sets{color:var(--accent-ink);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.plan td.dose{white-space:normal;min-width:150px;color:var(--ink)}
+  table.plan .alt{color:var(--muted)}
+  table.plan .tag{
+    display:inline-block;margin-top:4px;font-size:12.5px;color:var(--muted);
+  }
+  table.plan td.dose small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+
+  /* ---------- Steps ---------- */
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+  .steps li{display:grid;grid-template-columns:32px 1fr;gap:14px;align-items:start}
+  .steps .n{
+    width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font-weight:700;font-size:14px;line-height:1;
+    font-variant-numeric:tabular-nums;margin-top:1px;
+  }
+  .steps h3{margin:2px 0 4px;font-size:16px;font-weight:700;line-height:1.5}
+  .steps p{margin:0;color:var(--ink-2);font-size:15.5px}
+  .steps p strong{color:var(--ink)}
+
+  .example{
+    margin:10px 0 0;padding:12px 16px;border-radius:12px;background:#1b1d21;color:#e9ecef;
+    font-family:var(--mono);font-size:13.5px;line-height:1.9;overflow-x:auto;white-space:pre;
+  }
+  .example .hl{color:#ffb38a}
+  .example .dim{color:#8a909a}
+
+  /* ---------- Compare / Safety ---------- */
+  .compare{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+  .box{border-radius:12px;padding:16px 18px;border:1px solid var(--line)}
+  .box h3{margin:0 0 6px;font-size:15.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .box h3 .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+  .box p{margin:0;font-size:15px;color:var(--ink-2)}
+  .box.ok{background:var(--good-soft);border-color:var(--good-line)}
+  .box.ok h3{color:var(--good)}
+  .box.ok h3 .dot{background:var(--good)}
+  .box.stop{background:var(--danger-soft);border-color:var(--danger-line)}
+  .box.stop h3{color:var(--danger)}
+  .box.stop h3 .dot{background:var(--danger)}
+
+  /* ---------- Pitfalls & Quote ---------- */
+  .cross{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .cross li{position:relative;padding-left:28px;color:var(--ink-2);font-size:15.5px}
+  .cross li::before{
+    content:"✕";position:absolute;left:0;top:0;width:18px;height:24px;line-height:24px;
+    color:var(--danger);font-weight:700;font-size:14px;text-align:center;
+  }
+  .cross strong{color:var(--ink);font-weight:600}
+  .quote{
+    margin:16px 0 0;padding:16px 20px;background:var(--soft);
+    border-left:3px solid var(--ink);border-radius:0 12px 12px 0;
+  }
+  .quote p{margin:0;color:var(--ink);font-size:15.5px}
+  .quote p .em{font-weight:700}
+  .quote .after{margin-top:10px;color:var(--ink-2);font-size:15px}
+  .quote cite{
+    display:block;margin-top:10px;font-style:normal;font-size:13px;line-height:1.7;color:var(--muted);
+  }
+  .quote cite a{text-decoration:none;border-bottom:1px solid rgba(168,56,11,.35)}
+
+  /* ---------- Timeline ---------- */
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline li{position:relative;padding:0 0 24px 34px}
+  .timeline li::before{
+    content:"";position:absolute;left:8px;top:6px;width:12px;height:12px;border-radius:50%;
+    background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);
+  }
+  .timeline li::after{
+    content:"";position:absolute;left:13px;top:24px;bottom:-4px;width:2px;background:var(--line);
+  }
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li:last-child::after{display:none}
+  .tl-when{font-weight:700;color:var(--accent-ink);font-size:14.5px;letter-spacing:.02em}
+  .tl-what{margin-top:2px;color:var(--ink-2);font-size:15.5px}
+  .tl-what strong{color:var(--ink)}
+
+  /* ---------- Log tool ---------- */
+  .tool-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
+  .tool-head label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+  .tool-head .hint{font-size:14px;color:var(--muted)}
+  input[type="date"],.log-table input{
+    font:inherit;font-size:15px;color:inherit;background:#fff;
+    border:1px solid var(--line);border-radius:8px;padding:6px 9px;line-height:1.4;
+  }
+  input[type="date"]{font-weight:500;padding:6px 10px}
+  .log-table input{width:70px;text-align:center;font-variant-numeric:tabular-nums;font-size:16px}
+  input[type="number"]{-moz-appearance:textfield;appearance:textfield}
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .log-table input:focus,input[type="date"]:focus{
+    outline:2px solid var(--accent);outline-offset:1px;border-color:transparent;
+  }
+  table.log-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+  table.log-table th{
+    text-align:left;padding:0 8px 10px;font-size:13px;font-weight:600;color:var(--muted);
+    letter-spacing:.03em;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  table.log-table td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  table.log-table tr:last-child td{border-bottom:none}
+  table.log-table th:first-child,table.log-table td:first-child{padding-left:2px}
+  table.log-table td:first-child{min-width:178px;white-space:nowrap}
+  table.log-table td strong{display:block;font-weight:600;color:var(--ink);font-size:14.5px}
+  table.log-table td .tag{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+  .set{display:flex;align-items:center;gap:5px}
+  .set .x{color:var(--muted);font-size:13px;flex:0 0 auto}
+
+  .tool-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+  .btn{
+    appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+    font:inherit;font-weight:600;font-size:15px;line-height:1.4;padding:9px 16px;border-radius:10px;
+    cursor:pointer;transition:transform .06s ease,background .15s,border-color .15s;
+  }
+  .btn:hover{border-color:#cfc8bc;background:var(--soft)}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#c2410c;border-color:#c2410c}
+  .btn.small{padding:5px 10px;font-size:13px;border-radius:8px;font-weight:500}
+  .status{font-size:14px;font-weight:600;color:var(--good);min-height:1.4em}
+  .status.warn{color:var(--accent-ink)}
+
+  .history{margin-top:22px;border-top:1px dashed var(--line);padding-top:18px}
+  .history h3{margin:0 0 12px;font-size:15.5px;font-weight:700}
+  .rec{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--soft)}
+  .rec:last-child{margin-bottom:0}
+  .rec-head{display:flex;justify-content:space-between;align-items:center;gap:10px 14px;flex-wrap:wrap}
+  .rec-left{display:flex;align-items:baseline;gap:10px}
+  .rec-date{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+  .rec-meta{font-size:13px;color:var(--muted)}
+  .rec-actions{display:flex;gap:6px}
+  .rec-body{margin:8px 0 0;font-size:13.5px;line-height:1.8;color:var(--ink-2);white-space:pre-line;font-family:var(--mono);word-break:break-word}
+  .empty{font-size:14px;color:var(--muted);margin:0}
+
+  /* ---------- Footer ---------- */
+  footer.site{
+    margin-top:52px;border-top:1px solid var(--line);padding:24px 0 56px;
+    color:var(--muted);font-size:13.5px;line-height:1.8;
+  }
+  footer.site p{margin:0 0 4px}
+  footer.site .sig{color:var(--ink-2);font-weight:600;letter-spacing:.02em}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:720px){
+    .wrap{padding:0 16px}
+    .hero{padding:48px 0 40px}
+    .card{padding:20px 18px}
+    .grid-2,.grid-3,.compare{grid-template-columns:1fr}
+    .sec{margin:36px 0}
+    table.plan thead{display:none}
+    table.plan,table.plan tbody,table.plan tr,table.plan td{display:block;width:100%}
+    table.plan tr{padding:14px 0;border-bottom:1px solid var(--line)}
+    table.plan tr:last-child{border-bottom:none;padding-bottom:0}
+    table.plan td{padding:0 0 4px;border:none}
+    table.plan td:first-child,table.plan td:last-child{padding:0 0 4px}
+    table.plan td.idx{display:inline-block;width:auto;margin-right:6px;color:var(--accent-ink)}
+    table.plan td.idx::after{content:"·";margin-left:6px;color:var(--muted);font-weight:400}
+    table.plan td.exname{display:inline;width:auto;color:var(--ink)}
+    table.plan td.dose{min-width:0}
+    .steps li{grid-template-columns:28px 1fr;gap:10px}
+    .steps .n{width:28px;height:28px;font-size:13px}
+    .quote{padding:14px 16px}
+
+    /* 记录工具：手机上每个动作变成一张小卡片，三组并排、免横向滚动 */
+    table.log-table thead{display:none}
+    table.log-table,table.log-table tbody{display:block;width:100%}
+    table.log-table tr{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+    table.log-table tr:last-child{border-bottom:none;padding-bottom:0}
+    table.log-table td{display:block;padding:0;border:none}
+    table.log-table td:first-child{flex:0 0 100%;min-width:0;white-space:normal}
+    table.log-table td:first-child strong{display:inline;font-size:15px}
+    table.log-table td:first-child .tag{display:inline;margin:0 0 0 6px;font-size:12.5px}
+    table.log-table td[data-label]{flex:1 1 0;min-width:0}
+    table.log-table td[data-label]::before{
+      content:attr(data-label);display:block;margin-bottom:4px;
+      font-size:12px;line-height:1.4;color:var(--muted);text-align:center;
+    }
+    table.log-table .set{flex-direction:column;gap:4px}
+    table.log-table .set .x{display:none}
+    table.log-table .set input{width:100%;padding:7px 4px;font-size:16px}
+  }
+
+  /* ---------- Print ---------- */
+  @media print{
+    @page{margin:14mm 12mm}
+    html{scroll-behavior:auto}
+    body{background:#fff;font-size:12.5px;line-height:1.65}
+    .site-nav,.no-print,.hero .chips,.status{display:none!important}
+    .hero{background:#fff!important;color:#111!important;padding:0 0 14px;border-bottom:2px solid #111}
+    .hero .eyebrow{color:#a8380b!important;margin-bottom:8px}
+    .hero h1{font-size:26px;margin-bottom:8px}
+    .hero .lede{color:#333!important;font-size:13px;margin:0}
+    .hero .lede strong{color:#000!important}
+    .wrap{max-width:none;padding:0}
+    .sec{margin:18px 0;break-inside:avoid}
+    .sec h2{font-size:17px;margin-bottom:8px}
+    .card{box-shadow:none;padding:14px 16px;break-inside:avoid}
+    .tile,.box,.quote,.rec{break-inside:avoid}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2,.compare{grid-template-columns:repeat(2,1fr)}
+    .log-table input{border:1px solid #bbb;width:58px;padding:2px 4px;font-size:11px}
+    .history{display:none}
+    footer.site{margin-top:20px;padding:12px 0 0}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">健身新手 · 力量训练入门</div>
+    <h1>从零开始的力量训练</h1>
+    <p class="lede">前 8–12 周的目标，不是“练出形状”，而是四件事：<strong>把去健身房变成固定日程</strong>、<strong>把 6–8 个基本动作做规范</strong>、<strong>建立“记录 → 加一点 → 再看记录”的回路</strong>、<strong>不受伤</strong>。</p>
+    <div class="chips">
+      <span class="chip">每周 <b>2–3</b> 次</span>
+      <span class="chip">每次 <b>45–60</b> 分钟</span>
+      <span class="chip">周期 <b>8–12</b> 周</span>
+      <span class="chip"><b>全身</b>训练</span>
+      <button class="chip chip-btn" type="button" id="printBtn">打印 / 存为 PDF</button>
+    </div>
+  </div>
+</header>
+
+<nav class="site-nav" aria-label="页面目录">
+  <div class="wrap">
+    <a href="#goal">目标</a>
+    <a href="#prep">准备</a>
+    <a href="#plan">模板</a>
+    <a href="#weight">重量</a>
+    <a href="#safety">安全</a>
+    <a href="#recovery">恢复</a>
+    <a href="#pitfalls">避坑</a>
+    <a href="#roadmap">路线图</a>
+    <a href="#log">记录</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 01 -->
+  <section class="sec" id="goal">
+    <h2><span class="sec-num">01</span>先把目标定小</h2>
+    <div class="card">
+      <div class="grid-3">
+        <div class="tile">
+          <h3>频率</h3>
+          <p><strong>每周 2–3 次</strong>，每次 45–60 分钟。练一休一，或者隔两天。一周三练坚持 12 周，比一周五练撑不过三周强得多。</p>
+        </div>
+        <div class="tile">
+          <h3>形式</h3>
+          <p><strong>全身训练</strong>，每次覆盖腿、推、拉、核心。<strong>不要</strong>一上来就分肌群（胸日、背日、肩日），那是给训练量已经很大的人准备的。</p>
+        </div>
+        <div class="tile">
+          <h3>预期</h3>
+          <p>增肌、减脂、变强是三个目标，但新手前半年有个“新手期红利”，同一套规律训练对三者都有效。想减脂，<strong>主要变量在饮食</strong>，训练负责保住肌肉。</p>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>为什么不建议一上来就分肌群？</strong> 新手每周让每个部位练到 2 次、全身一起动，效率最高、恢复压力最小。分肌群的前提是你一次能给出足够大的训练量——那是另一个阶段的事。
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec" id="prep">
+    <h2><span class="sec-num">02</span>第一次去之前</h2>
+    <div class="card">
+      <ul class="plain">
+        <li><strong>健康排查。</strong>有心血管问题、高血压、腰椎或关节旧伤，先问医生或康复师，再决定哪些动作避开。这一条不能省。</li>
+        <li><strong>装备。</strong>平底、鞋底不厚的训练鞋（厚底跑鞋做深蹲硬拉不稳），透气衣物，带水和毛巾。</li>
+        <li><strong>心理预期。</strong>第一次不会用器械很正常，器械上有图示，先看图示。有条件可以请教练上 1–2 节体验课学动作，但对“先买 30 节课”的话术保持警惕——你需要的是纠正动作，不是长期被陪着。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec" id="plan">
+    <h2><span class="sec-num">03</span>给新手用的训练模板</h2>
+    <div class="card">
+      <div class="table-wrap">
+        <table class="plan">
+          <thead>
+            <tr><th>顺序</th><th>动作（前期优先左边的器械）</th><th>练什么</th><th>组数 × 次数</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="idx">1</td>
+              <td class="exname"><strong>腿举机</strong> <span class="alt">/ 高脚杯深蹲（双手抱一只哑铃）</span></td>
+              <td>腿、臀</td>
+              <td class="dose"><span class="sets">3 × 10–12</span></td>
+            </tr>
+            <tr>
+              <td class="idx">2</td>
+              <td class="exname"><strong>坐姿推胸器械</strong> <span class="alt">/ 哑铃上斜卧推</span></td>
+              <td>胸、肩、三头</td>
+              <td class="dose"><span class="sets">3 × 10–12</span></td>
+            </tr>
+            <tr>
+              <td class="idx">3</td>
+              <td class="exname"><strong>高位下拉</strong> <span class="alt">/ 坐姿划船</span></td>
+              <td>背、二头</td>
+              <td class="dose"><span class="sets">3 × 10–12</span></td>
+            </tr>
+            <tr>
+              <td class="idx">4</td>
+              <td class="exname"><strong>罗马尼亚硬拉（哑铃）</strong> <span class="alt">/ 臀推</span></td>
+              <td>臀、腿后侧</td>
+              <td class="dose"><span class="sets">3 × 10–12</span></td>
+            </tr>
+            <tr>
+              <td class="idx">5</td>
+              <td class="exname"><strong>死虫</strong> <span class="alt">/ 平板支撑</span></td>
+              <td>核心</td>
+              <td class="dose"><span class="sets">2–3 组</span><small>死虫 8–12 次/侧；平板支撑 20–40 秒</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>怎么执行：</strong>前 2–4 周先用固定器械找发力感觉，之后再换自由重量。第一周每个动作只做 2 组、总共 10 组左右，让关节和神经先适应；第二周起加到 3 组。组间休息 90–180 秒（核心 60 秒），整次训练控制在 60 分钟内，别在健身房待太久——新手的恢复能力比你想象得弱。
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec" id="weight">
+    <h2><span class="sec-num">04</span>重量怎么选，怎么算进步</h2>
+    <div class="card">
+      <ol class="steps">
+        <li>
+          <span class="n">1</span>
+          <div>
+            <h3>第一周：找重量</h3>
+            <p>从轻的开始，做到最后一组还能标准地多做 2–3 次，重量就合适。<strong>感觉偏轻是正常的</strong>，前两周不需要力竭。</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <div>
+            <h3>记录</h3>
+            <p>手机备忘录就够：日期、动作、重量、每组次数。</p>
+            <div class="example" aria-label="记录示例"><span class="dim">12-21</span>  腿举   <span class="hl">40kg</span>   12 / 12 / 12
+<span class="dim">12-21</span>  推胸   <span class="hl">25kg</span>   12 / 11 / 10</div>
+          </div>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <div>
+            <h3>什么算进步</h3>
+            <p>下周同一个动作多做 1 次，或者加 2.5kg 还能做满，都算。<strong>不加重量、加次数也算。</strong>这就是“渐进超负荷”——给身体一个比上次大一点点的刺激，然后让它恢复、适应。</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">4</span>
+          <div>
+            <h3>卡住了先查三件事</h3>
+            <p>睡眠、吃饭、动作有没有变形。连续两周没变化再考虑换策略，别硬上重量。</p>
+          </div>
+        </li>
+        <li>
+          <span class="n">5</span>
+          <div>
+            <h3>别跟旁边的人比重量</h3>
+            <p>健身房里大多数人对你举多少没兴趣；你的对手只有上周的记录。</p>
+          </div>
+        </li>
+      </ol>
+      <div class="callout">
+        <strong>一句话记住：渐进超负荷</strong>——下次比这次多一点点。这是力量训练里唯一真正绕不开的原理。
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="sec" id="safety">
+    <h2><span class="sec-num">05</span>动作和受伤边界</h2>
+    <div class="card">
+      <div class="grid-2">
+        <div class="tile">
+          <h3>呼吸</h3>
+          <p>发力时呼气，还原时吸气；不要全程憋气。</p>
+        </div>
+        <div class="tile">
+          <h3>控制下放</h3>
+          <p>肌肉被拉长的那一段慢一点，别借惯性甩。这一段也最容易“有感觉”。</p>
+        </div>
+        <div class="tile">
+          <h3>动作自查</h3>
+          <p>深蹲时膝盖方向跟着脚尖走；硬拉时背保持平直，用髋往后坐。前两周请人用手机从侧面拍，对照教学视频看。</p>
+        </div>
+        <div class="tile">
+          <h3>别等“完美”再开始</h3>
+          <p>先用轻重量在你能控制的幅度内做。动作是在重量里磨出来的，不是在脑子里想出来的。</p>
+        </div>
+      </div>
+      <div class="compare">
+        <div class="box ok">
+          <h3><span class="dot"></span>正常的酸痛</h3>
+          <p>练后 24–72 小时的肌肉酸胀。休息会缓解，可以继续练其他部位，或降低重量。</p>
+        </div>
+        <div class="box stop">
+          <h3><span class="dot"></span>立刻停下的疼痛</h3>
+          <p>关节刺痛、锐痛，或放射到手脚的麻痛。别硬撑，先停、观察；持续不缓解就去看医生或康复师。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="sec" id="recovery">
+    <h2><span class="sec-num">06</span>恢复和吃饭：只抓两件事</h2>
+    <div class="card">
+      <div class="grid-2">
+        <div class="tile">
+          <h3>睡眠：7–9 小时</h3>
+          <p>恢复的核心变量是睡眠，训练只是发出信号。睡不够时先降训练量，别硬加。</p>
+        </div>
+        <div class="tile">
+          <h3>蛋白质：每餐一个掌心</h3>
+          <p>力量训练者常见的推荐范围是每天每公斤体重 <strong>1.4–2.0 克</strong>。不用算太细，先做到每餐有一个手掌大小的蛋白来源：蛋、奶、瘦肉、鱼、豆制品。</p>
+        </div>
+      </div>
+      <div class="callout plain-note">
+        <strong>补剂先不急。</strong>蛋白粉是方便，不是必需；肌酸有用，也不是必需。先把训练频率和睡眠稳住，再考虑这些。饮食也别一口气全改——先稳住训练。
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="sec" id="pitfalls">
+    <h2><span class="sec-num">07</span>新手最容易踩的坑</h2>
+    <div class="card">
+      <ul class="cross">
+        <li><strong>一周五练、天天练到力竭、周末补课式狂练。</strong>代价是两周后浑身疼，再去就犯怵。</li>
+        <li><strong>照搬健身博主或运动员的计划。</strong>他们的恢复条件、训练年限，甚至用药情况，都跟你不同。</li>
+        <li><strong>把“吃苦”当有效。</strong>不酸不等于白练，酸痛也不是强度的指标。</li>
+        <li><strong>相信“局部减脂”“某个动作绝对伤身 / 绝对万能”。</strong>它们把复杂问题压成了口号。</li>
+        <li><strong>把动作学会当终点。</strong>动作规范只是让你有余力加重量、看反馈。别变成一个“动作很标准的新手”，练了两年还是同样的重量。</li>
+        <li><strong>只盯体重秤。</strong>力量记录、围度、精力、睡眠，都是更早、更可靠的反馈。</li>
+      </ul>
+      <blockquote class="quote">
+        <p>墨苍离在另一篇谈“基本功”的回答里说，练熟基本功只是把低层操作自动化，为更高层的东西腾出算力：<span class="em">“它是前置条件，也仅仅是前置条件。”</span></p>
+        <p class="after">放在这里就是：动作规范是前置条件，不是终点。真正带来变化的是带着记录和反馈的渐进超负荷。</p>
+        <cite>——墨苍离，知乎回答《「任何领域高手和新手的分水岭是基本功」，这里的基本功是什么？》，2026-09-26 · <a href="https://www.zhihu.com/question/1911516923780400925/answer/2087142073661134139" target="_blank" rel="noopener">原文链接</a></cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="sec" id="roadmap">
+    <h2><span class="sec-num">08</span>接下来三个月怎么走</h2>
+    <div class="card">
+      <ol class="timeline">
+        <li>
+          <div class="tl-when">这周</div>
+          <div class="tl-what">定下每周哪三天去，<strong>写进日历</strong>。去一次，熟悉场地和器械，只做上面 5 个动作、每个 1 组就回来。</div>
+        </li>
+        <li>
+          <div class="tl-when">第 1–2 周</div>
+          <div class="tl-what">固定模板，轻重量学动作，<strong>开始记录</strong>。</div>
+        </li>
+        <li>
+          <div class="tl-when">第 3–8 周</div>
+          <div class="tl-what">同一套模板，每周尝试<strong>小幅加重或加次数</strong>。</div>
+        </li>
+        <li>
+          <div class="tl-when">第 8–12 周</div>
+          <div class="tl-what">翻记录复盘：哪些动作涨得快、哪里卡住、身体反馈如何，再决定要不要分化训练、请教练或调整饮食。</div>
+        </li>
+      </ol>
+      <div class="callout">
+        <strong>调整条件：</strong>某个关节疼超过一周、持续睡不好，或者连续两周没去——先处理原因；如果只是不想去，就把门槛降到“去 20 分钟也行”。
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section class="sec" id="log">
+    <h2><span class="sec-num">09</span>训练记录小工具</h2>
+    <div class="card">
+      <p class="muted small" style="margin:0 0 14px">填重量和次数，点保存。数据只存在这台设备的浏览器里，不会上传。下次打开会自动提示上次的成绩。</p>
+      <noscript>
+        <p class="callout plain-note" style="margin:0 0 14px">需要启用 JavaScript 才能使用记录工具；上面的训练模板和路线图可以直接打印使用。</p>
+      </noscript>
+      <div class="tool-head">
+        <label for="logDate">日期 <input type="date" id="logDate"></label>
+        <span class="hint" id="lastHint">还没有记录</span>
+      </div>
+      <div class="table-wrap">
+        <table class="log-table">
+          <thead>
+            <tr><th>动作</th><th>第 1 组</th><th>第 2 组</th><th>第 3 组</th></tr>
+          </thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+      <div class="tool-actions no-print">
+        <button class="btn primary" type="button" id="saveBtn">保存本次记录</button>
+        <button class="btn" type="button" id="bringBtn">带入上次数据</button>
+        <button class="btn" type="button" id="clearBtn">清空表单</button>
+        <button class="btn" type="button" id="copyBtn">复制本次文本</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite" style="margin:10px 0 0"></p>
+
+      <div class="history no-print">
+        <h3>历史记录</h3>
+        <p class="empty" id="histEmpty">还没有保存的记录。练完一次，填进去，点“保存本次记录”。</p>
+        <div id="histList"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>通用新手入门信息，不构成医疗建议或个体化训练处方。有心血管疾病、高血压、腰椎或关节旧伤，请先咨询医生或康复师，再开始训练。</p>
+    <p class="sig">墨苍离 · 认知模型</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 1. 打印 ---------- */
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
+  /* ---------- 2. 目录高亮 ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.site-nav a'));
+  var linkMap = {};
+  links.forEach(function (a) { linkMap[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (l) { l.classList.remove('active'); });
+          var a = linkMap[e.target.id];
+          if (a) a.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-15% 0px -75% 0px', threshold: 0 });
+    Array.prototype.forEach.call(document.querySelectorAll('main section[id]'), function (s) { spy.observe(s); });
+  }
+
+  /* ---------- 3. 记录工具 ---------- */
+  var EX = [
+    { id: 'legpress', name: '腿举 / 高脚杯深蹲', target: '腿、臀' },
+    { id: 'push',     name: '坐姿推胸 / 哑铃上斜卧推', target: '胸、肩、三头' },
+    { id: 'pull',     name: '高位下拉 / 坐姿划船', target: '背、二头' },
+    { id: 'hinge',    name: '罗马尼亚硬拉 / 臀推', target: '臀、腿后侧' },
+    { id: 'core',     name: '死虫 / 平板支撑', target: '核心' }
+  ];
+  var KEY = 'mcl_strength_log_v1';
+
+  var bodyEl = document.getElementById('logBody');
+  var dateEl = document.getElementById('logDate');
+  var statusEl = document.getElementById('status');
+  var lastHintEl = document.getElementById('lastHint');
+  var histListEl = document.getElementById('histList');
+  var histEmptyEl = document.getElementById('histEmpty');
+  var saveBtn = document.getElementById('saveBtn');
+  var bringBtn = document.getElementById('bringBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var copyBtn = document.getElementById('copyBtn');
+
+  function isoToday() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+  dateEl.value = isoToday();
+
+  /* 生成输入行 */
+  EX.forEach(function (ex) {
+    var tr = document.createElement('tr');
+    var tdName = document.createElement('td');
+    var strong = document.createElement('strong');
+    strong.textContent = ex.name;
+    var tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = ex.target;
+    tdName.appendChild(strong);
+    tdName.appendChild(tag);
+    tr.appendChild(tdName);
+
+    for (var i = 0; i < 3; i++) {
+      (function (setIndex) {
+        var td = document.createElement('td');
+        td.dataset.label = '第 ' + (setIndex + 1) + ' 组';
+        var wrap = document.createElement('div');
+        wrap.className = 'set';
+
+        var w = document.createElement('input');
+        w.type = 'number';
+        w.inputMode = 'decimal';
+        w.min = '0';
+        w.step = '0.5';
+        w.placeholder = 'kg';
+        w.dataset.ex = ex.id;
+        w.dataset.set = String(setIndex);
+        w.dataset.k = 'w';
+        w.setAttribute('aria-label', ex.name + ' 第 ' + (setIndex + 1) + ' 组 重量（公斤）');
+
+        var x = document.createElement('span');
+        x.className = 'x';
+        x.textContent = '×';
+
+        var r = document.createElement('input');
+        r.type = 'number';
+        r.inputMode = 'numeric';
+        r.min = '0';
+        r.step = '1';
+        r.placeholder = ex.id === 'core' ? '次/秒' : '次';
+        r.dataset.ex = ex.id;
+        r.dataset.set = String(setIndex);
+        r.dataset.k = 'r';
+        r.setAttribute('aria-label', ex.name + ' 第 ' + (setIndex + 1) + ' 组 次数');
+
+        wrap.appendChild(w);
+        wrap.appendChild(x);
+        wrap.appendChild(r);
+        td.appendChild(wrap);
+        tr.appendChild(td);
+      })(i);
+    }
+    bodyEl.appendChild(tr);
+  });
+
+  function inputOf(exId, setIndex, kind) {
+    return document.querySelector('input[data-ex="' + exId + '"][data-set="' + setIndex + '"][data-k="' + kind + '"]');
+  }
+
+  function collect() {
+    var entries = {};
+    EX.forEach(function (ex) {
+      entries[ex.id] = [0, 1, 2].map(function (i) {
+        return {
+          w: inputOf(ex.id, i, 'w').value.trim(),
+          r: inputOf(ex.id, i, 'r').value.trim()
+        };
+      });
+    });
+    return entries;
+  }
+
+  function isFilled(s) { return !!(s && (s.w || s.r)); }
+
+  function countSets(entries) {
+    var n = 0;
+    EX.forEach(function (ex) {
+      (entries[ex.id] || []).forEach(function (s) { if (isFilled(s)) n++; });
+    });
+    return n;
+  }
+
+  function fmtSet(s) {
+    if (!s || (!s.w && !s.r)) return '';
+    if (s.w && s.r) return s.w + 'kg×' + s.r;
+    if (s.w) return s.w + 'kg';
+    return s.r + '次';
+  }
+
+  function formatSession(s) {
+    var lines = [s.date + ' 力量训练记录'];
+    EX.forEach(function (ex, idx) {
+      var arr = (s.entries && s.entries[ex.id]) || [];
+      var parts = arr.map(fmtSet).filter(Boolean);
+      if (parts.length) lines.push((idx + 1) + '. ' + ex.name + '：' + parts.join('，'));
+    });
+    if (lines.length === 1) lines.push('（无数据）');
+    return lines.join('\n');
+  }
+
+  /* 存储 */
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveAll(arr) {
+    try { localStorage.setItem(KEY, JSON.stringify(arr)); return true; }
+    catch (e) { return false; }
+  }
+
+  /* 状态提示 */
+  var statusTimer = null;
+  function status(msg, type) {
+    statusEl.textContent = msg || '';
+    statusEl.className = 'status' + (type ? ' ' + type : '');
+    clearTimeout(statusTimer);
+    if (msg) {
+      statusTimer = setTimeout(function () {
+        statusEl.textContent = '';
+        statusEl.className = 'status';
+      }, 3500);
+    }
+  }
+
+  /* 复制（带降级方案） */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  /* 历史记录渲染 */
+  function renderHistory() {
+    var arr = load();
+    histListEl.textContent = '';
+    if (!arr.length) {
+      histEmptyEl.hidden = false;
+      return;
+    }
+    histEmptyEl.hidden = true;
+    arr.slice().reverse().forEach(function (s) {
+      var rec = document.createElement('div');
+      rec.className = 'rec';
+
+      var head = document.createElement('div');
+      head.className = 'rec-head';
+
+      var left = document.createElement('span');
+      left.className = 'rec-left';
+      var date = document.createElement('span');
+      date.className = 'rec-date';
+      date.textContent = s.date || '（无日期）';
+      var meta = document.createElement('span');
+      meta.className = 'rec-meta';
+      meta.textContent = countSets(s.entries || {}) + ' 组';
+      left.appendChild(date);
+      left.appendChild(meta);
+
+      var actions = document.createElement('span');
+      actions.className = 'rec-actions';
+
+      var copyB = document.createElement('button');
+      copyB.type = 'button';
+      copyB.className = 'btn small';
+      copyB.textContent = '复制';
+      copyB.addEventListener('click', function () {
+        copyText(formatSession(s)).then(function (ok) {
+          status(ok ? '已复制到剪贴板' : '复制失败，请手动选择文本', ok ? '' : 'warn');
+        });
+      });
+
+      var delB = document.createElement('button');
+      delB.type = 'button';
+      delB.className = 'btn small';
+      delB.textContent = '删除';
+      delB.addEventListener('click', function () {
+        if (!window.confirm('删除 ' + (s.date || '这条') + ' 的记录？')) return;
+        var next = load().filter(function (x) { return x.id !== s.id; });
+        if (!saveAll(next)) { status('无法写入本地存储，删除未保存', 'warn'); return; }
+        renderHistory();
+        updateLastHint();
+        status('已删除');
+      });
+
+      actions.appendChild(copyB);
+      actions.appendChild(delB);
+      head.appendChild(left);
+      head.appendChild(actions);
+
+      var body = document.createElement('div');
+      body.className = 'rec-body';
+      body.textContent = formatSession(s).split('\n').slice(1).join('\n');
+
+      rec.appendChild(head);
+      rec.appendChild(body);
+      histListEl.appendChild(rec);
+    });
+  }
+
+  function updateLastHint() {
+    var arr = load();
+    if (!arr.length) { lastHintEl.textContent = '还没有记录'; return; }
+    lastHintEl.textContent = '上次记录：' + arr[arr.length - 1].date;
+  }
+
+  /* 按钮 */
+  saveBtn.addEventListener('click', function () {
+    var entries = collect();
+    var n = countSets(entries);
+    if (!n) { status('还没有填任何数据', 'warn'); return; }
+    var date = dateEl.value || isoToday();
+    dateEl.value = date;
+    var arr = load();
+    arr.push({ id: 's' + Date.now() + Math.floor(Math.random() * 1000), date: date, entries: entries });
+    if (!saveAll(arr)) { status('当前浏览器无法写入本地存储，记录没有保存', 'warn'); return; }
+    renderHistory();
+    updateLastHint();
+    status('已保存 ' + date + ' 的记录，共 ' + n + ' 组');
+  });
+
+  bringBtn.addEventListener('click', function () {
+    var arr = load();
+    if (!arr.length) { status('还没有上次记录可以带入', 'warn'); return; }
+    var last = arr[arr.length - 1];
+    EX.forEach(function (ex) {
+      var sets = (last.entries && last.entries[ex.id]) || [];
+      for (var i = 0; i < 3; i++) {
+        var s = sets[i] || { w: '', r: '' };
+        inputOf(ex.id, i, 'w').value = s.w || '';
+        inputOf(ex.id, i, 'r').value = s.r || '';
+      }
+    });
+    status('已带入 ' + last.date + ' 的数据，改完点“保存本次记录”');
+  });
+
+  clearBtn.addEventListener('click', function () {
+    EX.forEach(function (ex) {
+      for (var i = 0; i < 3; i++) {
+        inputOf(ex.id, i, 'w').value = '';
+        inputOf(ex.id, i, 'r').value = '';
+      }
+    });
+    dateEl.value = isoToday();
+    status('表单已清空');
+  });
+
+  copyBtn.addEventListener('click', function () {
+    var entries = collect();
+    if (!countSets(entries)) { status('还没有填任何数据', 'warn'); return; }
+    var text = formatSession({ date: dateEl.value || isoToday(), entries: entries });
+    copyText(text).then(function (ok) {
+      status(ok ? '已复制本次记录文本' : '复制失败，请手动选择文本', ok ? '' : 'warn');
+    });
+  });
+
+  /* 初始化 */
+  renderHistory();
+  updateLastHint();
+})();
+</script>
+</body>
+</html>
